@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Virgil';
+  src: url('https://excalidraw.com/Virgil.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink-color: #1e1e24;
+  --bg-color: #fdfbf7;
+  --accent-blue: #a3e6ff;
+  --accent-pink: #ffb8d1;
+  --accent-yellow: #fcf193;
+  --accent-green: #b2f2bb;
+  --grid-color: #e5e5e5;
+}
+
+body {
+  @apply m-0;
+  font-family: 'Virgil', 'Caveat', 'Kalam', cursive;
+  background-color: var(--bg-color);
+  color: var(--ink-color);
+  background-image: 
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+}
+
+/* Hand drawn box style */
+.hand-drawn-box {
+  background-color: var(--bg-color);
+  border: 2px solid var(--ink-color);
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow: 4px 4px 0 var(--ink-color);
+  padding: 1.5rem;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hand-drawn-box:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 8px 8px 0 var(--ink-color);
+}
+
+.hand-drawn-btn {
+  background-color: var(--accent-yellow);
+  border: 2px solid var(--ink-color);
+  border-radius: 15px 225px 15px 255px/255px 15px 225px 15px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.2rem;
+  color: var(--ink-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  transform: rotate(-1deg);
+  box-shadow: 3px 3px 0 var(--ink-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.hand-drawn-btn:hover {
+  transform: translateY(-2px) rotate(-2deg);
+  box-shadow: 5px 5px 0 var(--ink-color);
+  background-color: var(--accent-pink);
+}
+
+.hand-drawn-btn.blue {
+  background-color: var(--accent-blue);
+}
+.hand-drawn-btn.blue:hover {
+  background-color: var(--accent-green);
+}
+
+.scribble-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.scribble-underline::after {
+  content: '';
+  position: absolute;
+  bottom: 0.1rem;
+  left: -2%;
+  width: 104%;
+  height: 12px;
+  background: var(--accent-yellow);
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  z-index: -1;
+  transform: rotate(-1deg);
+  opacity: 0.8;
+}
+
+.scribble-underline.blue::after { background: var(--accent-blue); }
+.scribble-underline.pink::after { background: var(--accent-pink); }
+.scribble-underline.green::after { background: var(--accent-green); }
+
+.arrow-sketch {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 2s ease forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Subtle continuous wobble for elements */
+.wobble {
+  animation: wobble-anim 4s ease-in-out infinite alternate;
+}
+
+@keyframes wobble-anim {
+  0% { transform: rotate(-1deg) scale(1); }
+  50% { transform: rotate(1deg) scale(1.02); }
+  100% { transform: rotate(-1deg) scale(1); }
+}
